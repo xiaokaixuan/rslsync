@@ -2,6 +2,9 @@
 
 ### Build
 > *https://github.com/kaixuan1115/notes/issues/35*
+```bash
+docker buildx build --platform linux/amd64,linux/arm64,linux/arm -t xiaokaixuan/tencent_ddns --push .
+```
 
 ### Usage
 
