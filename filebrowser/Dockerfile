@@ -7,13 +7,13 @@ RUN apk --update add wget; \
     wget -qO- https://github.com/xiaokaixuan/filebrowser/releases/download/v${VERSION}/linux-${TARGETARCH}-filebrowser.tar.gz | tar zx -C / filebrowser; \
     chmod a+x filebrowser
     
-FROM scratch
-
-VOLUME /srv
-EXPOSE 80
+FROM busybox:musl
 
 COPY .docker.json /.filebrowser.json
 COPY --from=builder /filebrowser /filebrowser
+
+VOLUME /srv
+EXPOSE 80
 
 ENTRYPOINT ["/filebrowser", "-c", "/.filebrowser.json"]
 
