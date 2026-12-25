@@ -2,6 +2,18 @@
 
 cd /hysteria
 
+if [ -n "${OBFS_PASSWD}" ]; then
+	OBFS=$(cat<<-EOF
+obfs:
+  type: salamander 
+  salamander:
+    password: ${OBFS_PASSWD}
+EOF
+	)
+	OBFS="${OBFS}"'
+'
+fi
+
 cat<<-EOF>config.yaml
 listen: :${PORT}
 
@@ -13,6 +25,7 @@ auth:
   type: password
   password: ${PASSWORD}
 
+${OBFS}
 masquerade: 
   type: proxy
   proxy:

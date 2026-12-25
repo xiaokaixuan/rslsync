@@ -2,9 +2,8 @@ FROM alpine:3.6
 
 ARG TARGETARCH
 
-ENV VERSION=app%2Fv2.14.1
-ENV PORT=443
-ENV PASSWORD=helloworld
+ENV PORT=443 VERSION=app%2Fv2.14.1
+ENV PASSWORD=helloworld OBFS_PASSWD=
 
 RUN apk add --no-cache curl ca-certificates \
   && mkdir /hysteria && cd /hysteria \
